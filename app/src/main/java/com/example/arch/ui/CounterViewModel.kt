@@ -87,8 +87,6 @@ class CounterViewModel : ViewModel() {
     }
 
     private fun emitToast(message: String) {
-        _sideEffects.tryEmit(CounterContract.SideEffect.ShowToast(message))
-        // If you prefer “never drop”, use:
-        // viewModelScope.launch { _sideEffects.emit(SideEffect.ShowToast(message)) }
+        viewModelScope.launch { _sideEffects.emit(CounterContract.SideEffect.ShowToast(message)) }
     }
 }
