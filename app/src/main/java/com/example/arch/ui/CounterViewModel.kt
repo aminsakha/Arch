@@ -19,7 +19,7 @@ class CounterViewModel : ViewModel() {
     val uiState: StateFlow<CounterContract.UiState> = _uiState.asStateFlow()
 
     private val _sideEffects =
-        MutableSharedFlow<CounterContract.SideEffect>(replay = 0, extraBufferCapacity = 1)
+        MutableSharedFlow<CounterContract.SideEffect>(replay = 0, extraBufferCapacity = 0)
     val sideEffects: SharedFlow<CounterContract.SideEffect> = _sideEffects.asSharedFlow()
 
     init {

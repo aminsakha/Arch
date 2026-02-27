@@ -8,14 +8,14 @@ object CounterContract {
         val errorMessage: String? = null
     )
 
-    sealed interface UiAction {
-        data object OnRetryClicked : UiAction
-        data object OnIncrementClicked : UiAction
-        data object OnDecrementClicked : UiAction
-        data object OnResetClicked : UiAction
+    sealed class UiAction {
+        object OnRetryClicked : UiAction()
+        object OnIncrementClicked : UiAction()
+        object OnDecrementClicked : UiAction()
+        object OnResetClicked : UiAction()
     }
 
-    sealed interface SideEffect {
-        data class ShowToast(val message: String) : SideEffect
+    sealed class SideEffect {
+        data class ShowToast(val message: String) : SideEffect()
     }
 }
